@@ -1,0 +1,41 @@
+table kpi_ticket_trimestral
+	lineageTag: 10bd781c-bac2-4041-b230-e53dddbdd111
+
+	column trimestre_inicio
+		dataType: string
+		lineageTag: 8cc31dd1-f825-4a23-a68b-f9ccceba8224
+		summarizeBy: none
+		sourceColumn: trimestre_inicio
+
+	column trimestre
+		dataType: string
+		lineageTag: 95f052b7-7591-4b9c-ac0c-2fc21f675c01
+		summarizeBy: none
+		sourceColumn: trimestre
+
+	column ticket_promedio_usd
+		dataType: double
+		formatString: "USD " #,0.00
+		lineageTag: abba5dff-bcea-44a2-a1a4-f5c193e53b67
+		summarizeBy: none
+		sourceColumn: ticket_promedio_usd
+
+	column tarjetas_credito
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1cd6303c-18fc-48b8-8958-b7592493f83b
+		summarizeBy: none
+		sourceColumn: tarjetas_credito
+
+	partition kpi_ticket_trimestral = m
+		mode: import
+		source =
+				let
+				    Datos = #table(type table [trimestre_inicio = text, trimestre = text, ticket_promedio_usd = number, tarjetas_credito = number], {
+				    {"2024-01-01", "Q1 2024", 3229.4, 46747},
+				    {"2024-04-01", "Q2 2024", 5019.38, 51037}
+				    }),
+				    Tipos = Table.TransformColumnTypes(Datos, {{"tarjetas_credito", Int64.Type}})
+				in
+				    Tipos
+

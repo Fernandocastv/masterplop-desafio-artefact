@@ -1,0 +1,42 @@
+table kpi_cashback_mayo
+	lineageTag: 6dd22d85-feba-4d91-8884-368613599f79
+
+	column tarjetas_impactadas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6cd55063-8b87-4c02-86b2-293f7050617b
+		summarizeBy: none
+		sourceColumn: tarjetas_impactadas
+
+	column costo_total_cashback_usd
+		dataType: double
+		formatString: "USD " #,0.00
+		lineageTag: ced37f3f-c879-41fe-a707-9d3ab9b242a3
+		summarizeBy: none
+		sourceColumn: costo_total_cashback_usd
+
+	column gasto_elegible_total_usd
+		dataType: double
+		formatString: "USD " #,0.00
+		lineageTag: 8baf0ccb-5ef2-4b63-ace1-f20fcea6a3b6
+		summarizeBy: none
+		sourceColumn: gasto_elegible_total_usd
+
+	column tarjetas_con_tope
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4e7f765a-0899-421f-98bd-8430f79b685b
+		summarizeBy: none
+		sourceColumn: tarjetas_con_tope
+
+	partition kpi_cashback_mayo = m
+		mode: import
+		source =
+				let
+				    Datos = #table(type table [tarjetas_impactadas = number, costo_total_cashback_usd = number, gasto_elegible_total_usd = number, tarjetas_con_tope = number], {
+				    {4029, 178471.60, 7319379.7, 2676}
+				    }),
+				    Tipos = Table.TransformColumnTypes(Datos, {{"tarjetas_impactadas", Int64.Type}, {"tarjetas_con_tope", Int64.Type}})
+				in
+				    Tipos
+

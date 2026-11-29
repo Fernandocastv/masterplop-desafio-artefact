@@ -1,0 +1,57 @@
+table kpi_adopcion_contactless
+	lineageTag: 62900c3e-5c70-4898-83c6-7bfc59cd0750
+
+	column pais_tarjeta
+		dataType: string
+		lineageTag: ee93b349-6229-4d9d-967e-ab670844971f
+		summarizeBy: none
+		sourceColumn: pais_tarjeta
+
+	column porcentaje_gasto_contactless
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 9fe60acf-6712-43a2-8971-82d7e305c0a9
+		summarizeBy: none
+		sourceColumn: porcentaje_gasto_contactless
+
+	column gasto_contactless_usd
+		dataType: double
+		formatString: "USD " #,0.00
+		lineageTag: e3d0a2dd-5bc2-4ac4-b9d4-e94120d5f94c
+		summarizeBy: none
+		sourceColumn: gasto_contactless_usd
+
+	column gasto_total_usd
+		dataType: double
+		formatString: "USD " #,0.00
+		lineageTag: a266552f-71a1-4103-97b4-e6f0549408d1
+		summarizeBy: none
+		sourceColumn: gasto_total_usd
+
+	partition kpi_adopcion_contactless = m
+		mode: import
+		source =
+				let
+				    Datos = #table(type table [pais_tarjeta = text, porcentaje_gasto_contactless = number, gasto_contactless_usd = number, gasto_total_usd = number], {
+				    {"México", 0.7027, 71490980.1, 101737839.3},
+				    {"Colombia", 0.7023, 35496570.6, 50539932.0},
+				    {"Brasil", 0.7012999999999999, 72913471.8, 103963916.7},
+				    {"Argentina", 0.7005, 54204722.6, 77380661.7},
+				    {"Chile", 0.7, 28675062.6, 40966821.9},
+				    {"El Salvador", 0.2078, 450128.0, 2166031.5},
+				    {"Costa Rica", 0.20309999999999997, 444658.7, 2189504.3},
+				    {"Bolivia", 0.20129999999999998, 643627.7, 3196962.6},
+				    {"República Dominicana", 0.2011, 646618.4, 3214802.6},
+				    {"Perú", 0.2004, 2874670.2, 14343726.9},
+				    {"Uruguay", 0.19949999999999998, 421015.5, 2109981.9},
+				    {"Ecuador", 0.19949999999999998, 2021731.7, 10135754.2},
+				    {"Panamá", 0.1977, 2017095.0, 10205114.5},
+				    {"Nicaragua", 0.19690000000000002, 201558.9, 1023735.6},
+				    {"Honduras", 0.196, 375471.1, 1915601.4},
+				    {"Guatemala", 0.19579999999999997, 787151.6, 4019727.0},
+				    {"Paraguay", 0.19190000000000002, 194652.2, 1014595.3}
+				    }),
+				    Tipos = Table.TransformColumnTypes(Datos, {})
+				in
+				    Tipos
+

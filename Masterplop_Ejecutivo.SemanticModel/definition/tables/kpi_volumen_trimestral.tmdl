@@ -1,0 +1,42 @@
+table kpi_volumen_trimestral
+	lineageTag: 45cd8bfa-73fa-4b73-a172-3dea862a13f7
+
+	column trimestre_inicio
+		dataType: string
+		lineageTag: 9ded8747-20e4-4bbe-899c-f7b04d7f45b8
+		summarizeBy: none
+		sourceColumn: trimestre_inicio
+
+	column trimestre
+		dataType: string
+		lineageTag: 7504514c-153d-425a-bcfb-006c25f25a17
+		summarizeBy: none
+		sourceColumn: trimestre
+
+	column product_type
+		dataType: string
+		lineageTag: 343f73eb-6e13-46e8-b519-65649b2dc721
+		summarizeBy: none
+		sourceColumn: product_type
+
+	column tarjetas_con_transacciones
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3753dfc7-056c-443c-9da8-2f10c2fa6422
+		summarizeBy: none
+		sourceColumn: tarjetas_con_transacciones
+
+	partition kpi_volumen_trimestral = m
+		mode: import
+		source =
+				let
+				    Datos = #table(type table [trimestre_inicio = text, trimestre = text, product_type = text, tarjetas_con_transacciones = number], {
+				    {"2024-01-01", "Q1 2024", "Crédito", 46747},
+				    {"2024-01-01", "Q1 2024", "Débito", 8224},
+				    {"2024-04-01", "Q2 2024", "Crédito", 51037},
+				    {"2024-04-01", "Q2 2024", "Débito", 8960}
+				    }),
+				    Tipos = Table.TransformColumnTypes(Datos, {{"tarjetas_con_transacciones", Int64.Type}})
+				in
+				    Tipos
+

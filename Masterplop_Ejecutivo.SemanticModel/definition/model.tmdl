@@ -1,0 +1,19 @@
+model Model
+	culture: es-CL
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["kpi_adopcion_contactless","kpi_cashback_mayo","kpi_ticket_regional","kpi_ticket_trimestral","kpi_top_mcg","kpi_volumen_trimestral"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table kpi_adopcion_contactless
+ref table kpi_cashback_mayo
+ref table kpi_ticket_regional
+ref table kpi_ticket_trimestral
+ref table kpi_top_mcg
+ref table kpi_volumen_trimestral
+

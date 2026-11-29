@@ -1,0 +1,57 @@
+table kpi_top_mcg
+	lineageTag: 0327e0a9-5d4c-405c-8efb-b6ad6b808c25
+
+	column ranking
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5be0443e-a97d-4a05-9249-4f8f75048eee
+		summarizeBy: none
+		sourceColumn: ranking
+
+	column mcg_name
+		dataType: string
+		lineageTag: ecaaf410-c6dc-4c1e-a21f-939ed2af6ff7
+		summarizeBy: none
+		sourceColumn: mcg_name
+
+	column gasto_usd
+		dataType: double
+		formatString: "USD " #,0.00
+		lineageTag: 2a8f1d5b-ab6b-4726-8dd4-8bb1b1a4c15e
+		summarizeBy: none
+		sourceColumn: gasto_usd
+
+	column porcentaje_gasto
+		dataType: double
+		formatString: 0.00%
+		lineageTag: c81cf1d4-7ab1-45bb-84ed-dda07a36ab60
+		summarizeBy: none
+		sourceColumn: porcentaje_gasto
+
+	column transacciones
+		dataType: int64
+		formatString: #,0
+		lineageTag: cb374934-fbe1-44cc-86f5-c3beae40e07d
+		summarizeBy: none
+		sourceColumn: transacciones
+
+	partition kpi_top_mcg = m
+		mode: import
+		source =
+				let
+				    Datos = #table(type table [ranking = number, mcg_name = text, gasto_usd = number, porcentaje_gasto = number, transacciones = number], {
+				    {1, "Groceries and Supermarkets", 95335277.7, 0.2228, 529170},
+				    {2, "Restaurants and Dining", 73646800.3, 0.1721, 411401},
+				    {3, "Entertainment", 57648996.9, 0.13470000000000001, 321787},
+				    {4, "Travel and Transportation", 44456008.0, 0.1039, 249349},
+				    {5, "Clothing and Accessories", 34895828.6, 0.0815, 195217},
+				    {6, "Electronics and Appliances", 27240838.0, 0.0637, 151582},
+				    {7, "Health and Wellness", 21201287.4, 0.0495, 117898},
+				    {8, "Home Improvement", 16422671.9, 0.0384, 91868},
+				    {9, "Automotive", 12781091.3, 0.029900000000000003, 71661},
+				    {10, "Education and Books", 9947750.2, 0.0232, 55898}
+				    }),
+				    Tipos = Table.TransformColumnTypes(Datos, {{"ranking", Int64.Type}, {"transacciones", Int64.Type}})
+				in
+				    Tipos
+

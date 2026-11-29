@@ -1,0 +1,84 @@
+table kpi_ticket_regional
+	lineageTag: 1672bec4-a11a-4906-b6dd-ffb0625b2a98
+
+	column pais
+		dataType: string
+		lineageTag: f690ab88-c55c-42c6-a25f-9f2760c4ed6f
+		summarizeBy: none
+		sourceColumn: pais
+
+	column product_name
+		dataType: string
+		lineageTag: a9efe548-4765-4979-b31d-5168673db966
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column ticket_promedio_usd
+		dataType: double
+		formatString: "USD " #,0.00
+		lineageTag: 57905dec-866e-4779-bda0-68e63d9c87b4
+		summarizeBy: none
+		sourceColumn: ticket_promedio_usd
+
+	column transacciones
+		dataType: int64
+		formatString: #,0
+		lineageTag: 89531a13-b218-4d89-8339-6b917999679e
+		summarizeBy: none
+		sourceColumn: transacciones
+
+	partition kpi_ticket_regional = m
+		mode: import
+		source =
+				let
+				    Datos = #table(type table [pais = text, product_name = text, ticket_promedio_usd = number, transacciones = number], {
+				    {"Argentina", "P1", 78.36, 107587},
+				    {"Argentina", "P2", 137.04, 91289},
+				    {"Argentina", "P3", 214.86, 60906},
+				    {"Argentina", "P4", 688.72, 31458},
+				    {"Argentina", "P5", 1179.45, 15041},
+				    {"Bolivia", "P1", 30.7, 11095},
+				    {"Bolivia", "P2", 53.52, 9832},
+				    {"Bolivia", "P3", 82.12, 5851},
+				    {"Bolivia", "P4", 265.9, 2907},
+				    {"Bolivia", "P5", 459.12, 1957},
+				    {"Brasil", "P1", 78.28, 142545},
+				    {"Brasil", "P2", 137.44, 116578},
+				    {"Brasil", "P3", 214.82, 84962},
+				    {"Brasil", "P4", 682.94, 42669},
+				    {"Brasil", "P5", 1170.58, 20301},
+				    {"Chile", "P1", 77.93, 57462},
+				    {"Chile", "P2", 137.3, 51183},
+				    {"Chile", "P3", 215.67, 33567},
+				    {"Chile", "P4", 686.08, 15995},
+				    {"Chile", "P5", 1172.45, 7647},
+				    {"Colombia", "P1", 78.14, 71561},
+				    {"Colombia", "P2", 136.81, 59016},
+				    {"Colombia", "P3", 215.74, 42397},
+				    {"Colombia", "P4", 688.11, 18655},
+				    {"Colombia", "P5", 1197.18, 10163},
+				    {"Ecuador", "P1", 30.66, 38599},
+				    {"Ecuador", "P2", 53.42, 30920},
+				    {"Ecuador", "P3", 83.37, 21744},
+				    {"Ecuador", "P4", 264.62, 9992},
+				    {"Ecuador", "P5", 450.21, 5190},
+				    {"Paraguay", "P1", 30.74, 3243},
+				    {"Paraguay", "P2", 53.15, 2843},
+				    {"Paraguay", "P3", 84.29, 1993},
+				    {"Paraguay", "P4", 275.85, 819},
+				    {"Paraguay", "P5", 428.24, 722},
+				    {"Perú", "P1", 30.54, 48650},
+				    {"Perú", "P2", 53.49, 43137},
+				    {"Perú", "P3", 83.58, 27137},
+				    {"Perú", "P4", 266.94, 15337},
+				    {"Perú", "P5", 460.87, 7343},
+				    {"Uruguay", "P1", 30.54, 7434},
+				    {"Uruguay", "P2", 52.77, 6294},
+				    {"Uruguay", "P3", 83.45, 4181},
+				    {"Uruguay", "P4", 265.15, 2258},
+				    {"Uruguay", "P5", 452.18, 1100}
+				    }),
+				    Tipos = Table.TransformColumnTypes(Datos, {{"transacciones", Int64.Type}})
+				in
+				    Tipos
+
