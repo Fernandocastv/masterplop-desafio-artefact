@@ -4,7 +4,7 @@ Analicé 2.400.000 transacciones de enero a junio de 2024 en DuckDB y preparé e
 
 ## Cómo abrir el informe
 
-Descarga el proyecto completo y abre [Masterplop_Ejecutivo.pbip](Masterplop_Ejecutivo.pbip) en Power BI Desktop. Mantén las carpetas `Masterplop_Ejecutivo.Report` y `Masterplop_Ejecutivo.SemanticModel` junto al archivo. Si los gráficos aparecen vacíos, pulsa **Actualizar**.
+Clona el repositorio y abre [Masterplop_Ejecutivo.pbip](Masterplop_Ejecutivo.pbip) en Power BI Desktop. Las seis tablas agregadas están incorporadas en el modelo. Si los gráficos aparecen vacíos la primera vez, pulsa **Actualizar**. Para ver el informe basta con Power BI Desktop.
 
 ## Cómo calculé los indicadores
 
@@ -22,8 +22,8 @@ Sumé las compras elegibles de cada tarjeta, calculé el 7 % y apliqué el tope 
 
 ## Reproducir los cálculos
 
-Usa `db_transac.csv` y `mcg_list.xlsx`, los archivos originales del desafío. Ejecuta [masterplop_analisis.sql](masterplop_analisis.sql) en DuckDB desde la carpeta donde están esos archivos. Si DBeaver usa otro directorio, pon las rutas completas de ambos archivos en el script.
+Usa `db_transac.csv` y `mcg_list.xlsx`, los archivos originales del desafío. Ejecuta [masterplop_analisis.sql](sql/masterplop_analisis.sql) en DuckDB desde la carpeta donde están esos archivos. Si DBeaver usa otro directorio, pon las rutas completas de ambos archivos en el script.
 
 En la revisión inicial aparecían `Credit`, `Credito` y `Crédito` como tipos distintos. Unifiqué esas etiquetas y las de débito antes de calcular los indicadores. También corregí variantes de países como `Brazil` y `Brasil`, y convertí las fechas que venían con barras o guiones.
 
-Puedes consultar el [registro de uso de IA](AI_LOG.md).
+Puedes consultar el [registro de uso de IA](docs/AI_LOG.md).
